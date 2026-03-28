@@ -13,7 +13,7 @@ O projeto utiliza técnicas modernas de processamento de documentos, incluindo O
 - Desenvolver soluções escaláveis de ingestão de dados
 - Compreender melhores práticas de busca e recuperação
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 HOL_SOLR/
@@ -32,6 +32,12 @@ HOL_SOLR/
 ├── lab04/                     # Processamento em lote
 │   ├── 04_ingestao-loop.ipynb
 │   └── README.md
+├── lab05/                     # Métricas e visualização
+│   ├── 05_metricas-visualizacoes.ipynb
+│   └── README.md
+├── lab06/                     # Consultas investigativas
+│   ├── 06_consultas-investigativas.ipynb
+│   └── README.md
 ├── data/                      # Arquivos de exemplo
 │   ├── edital1.pdf
 │   ├── edital2.pdf
@@ -46,8 +52,10 @@ HOL_SOLR/
 3. **Lab 02**: Validação e extração de PDFs
 4. **Lab 03**: Processamento OCR avançado
 5. **Lab 04**: Pipeline completo em lote
+6. **Lab 05**: Métricas e visualização do índice
+7. **Lab 06**: Consultas investigativas avançadas
 
-## 📋 Laboratórios
+## Laboratórios
 
 ### [Lab 00 - Teste de Conexão](lab00/README.md)
 *Verificação da conectividade básica com o servidor Solr*
@@ -84,7 +92,23 @@ HOL_SOLR/
 - Gestão de erros
 - Otimização de performance
 
-## 🛠️ Tecnologias Utilizadas
+### [Lab 05 - Métricas e Visualização](lab05/README.md)
+*Análise visual do índice Solr*
+
+- Extração de dados para análise
+- Visualizações com matplotlib
+- Métricas de qualidade
+- Nuvens de palavras
+
+### [Lab 06 - Consultas Investigativas](lab06/README.md)
+*Técnicas avançadas de busca no Solr*
+
+- Operadores booleanos e wildcards
+- Busca fuzzy para OCR
+- Highlight de resultados
+- Consultas combinadas complexas
+
+## Tecnologias Utilizadas
 
 - **Apache Solr**: Motor de busca e indexação
 - **Python**: Linguagem principal
