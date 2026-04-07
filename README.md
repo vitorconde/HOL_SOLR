@@ -1,4 +1,4 @@
-# HOL SOLR - Hands-on Lab de Apache Solr
+# HOL SOLR - Hands-on Lab de Apache Solr Teste
 
 Este projeto é uma coleção de notebooks Jupyter desenvolvidos para ensinar o uso prático do Apache Solr para indexação e busca de documentos. O objetivo é proporcionar uma experiência educacional completa, desde a configuração básica até pipelines avançados de processamento de documentos.
 
