@@ -1,46 +1,44 @@
 # Laboratório 02 - Validação de PDFs e Extração de Texto
 
 ## Objetivo
-Este laboratório explora diferentes métodos para extração de texto de arquivos PDF, identificando quando é necessário usar OCR (Optical Character Recognition) versus extração direta.
+Este laboratório valida diferentes estratégias para extrair texto de PDFs e identifica se o documento precisa de OCR ou se a extração direta já é suficiente.
 
-## Conteúdo
-- **Instalação de dependências**: Configuração da biblioteca `pdfminer.six`
-- **Extração direta de texto**: Tentativa de extração nativa do PDF
-- **Validação de conteúdo**: Verificação se o texto extraído é suficiente
-- **Identificação da necessidade de OCR**: Critérios para determinar quando usar OCR
+## O que este laboratório faz
+- Carrega arquivos PDF de exemplo
+- Tenta extrair texto diretamente com `pdfminer.six`
+- Valida se o texto extraído é legível e completo
+- Decide quando aplicar OCR no próximo laboratório
 
-## Aprendizados
-- Diferença entre PDFs com texto selecionável e PDFs baseados em imagens
-- Como validar a qualidade da extração de texto
-- Quando e por que usar OCR
-- Limitações da extração direta de PDFs
+## Passo a passo
+1. Abra o notebook `lab02/02_validando-pdfs.ipynb`.
+2. Verifique a presença dos arquivos PDF na pasta `data/`.
+3. Importe `pdfminer.six` e execute a função de extração direta de texto.
+4. Analise o resultado extraído para cada PDF.
+5. Compare o texto extraído com o conteúdo esperado do documento.
+6. Marque os PDFs que falharam na extração direta e que precisarão de OCR.
+7. Registre observações sobre a qualidade do texto e as limitações encontradas.
 
-## Pré-requisitos
-- Laboratório 01 concluído
-- Arquivos PDF de teste na pasta `data/`
-- Biblioteca `pdfminer.six` instalada
+## Por que cada etapa importa
+- A extração direta é mais rápida e precisa quando o PDF contém texto selecionável.
+- Nem todos os PDFs permitem isso; alguns são imagens ou estão digitalizados.
+- Validar o resultado evita aplicar OCR desnecessariamente.
+- A decisão correta orienta o fluxo do próximo laboratório.
 
-## 📚 Bibliotecas Utilizadas
+## Bibliotecas utilizadas
+- **pdfminer.six** para extrair texto diretamente de PDFs
+- **charset-normalizer** e **cryptography** como dependências auxiliares
 
-### **pdfminer.six** (v20231018+)
-- **Uso**: Extração direta de texto de arquivos PDF
-- **Aplicação no laboratório**: Primeira tentativa de extração de texto de PDFs para verificar se possuem texto selecionável
-- **Funções principais**: `extract_text()` para extração nativa de texto
-- **Instalação**: `!pip install pdfminer.six`
-
-### **charset-normalizer** (v3.3.2+)
-- **Uso**: Detecção e normalização de codificação de caracteres
-- **Aplicação no laboratório**: Dependência do pdfminer.six para processamento correto de caracteres
-- **Funções principais**: Suporte ao pdfminer.six no tratamento de encoding
-
-### **cryptography** (v43.0.0+)
-- **Uso**: Operações criptográficas e segurança
-- **Aplicação no laboratório**: Dependência do pdfminer.six para processamento de PDFs criptografados
-- **Funções principais**: Suporte ao pdfminer.six em PDFs protegidos
-
-## Resultado Esperado
+## Resultado esperado
 Ao final deste laboratório, você deverá ser capaz de:
-- Extrair texto diretamente de PDFs quando possível
-- Identificar PDFs que necessitam de OCR
-- Validar a qualidade do texto extraído
-- Entender as limitações da extração direta
+- Identificar PDFs com texto pesquisável
+- Executar extração direta de texto
+- Comparar o texto extraído com o documento original
+- Determinar quando a extração direta não é suficiente
+
+## Perguntas respondidas
+1. **Quando uso extração direta em vez de OCR?**
+   - Use extração direta quando o PDF contém texto selecionável e legível, pois é mais eficiente.
+2. **Como sabemos se um PDF precisa de OCR?**
+   - Quando o texto extraído está vazio, truncado ou contém caracteres incoerentes, o PDF provavelmente precisa de OCR.
+3. **Qual biblioteca usamos para extração direta?**
+   - Usamos `pdfminer.six` para extrair texto de PDFs nativos.

@@ -1,6 +1,5 @@
 # HOL SOLR - Hands-on Lab de Apache Solr Teste
 
-
 Este projeto é uma coleção de notebooks Jupyter desenvolvidos para ensinar o uso prático do Apache Solr para indexação e busca de documentos. O objetivo é proporcionar uma experiência educacional completa, desde a configuração básica até pipelines avançados de processamento de documentos.
 
 O projeto utiliza técnicas modernas de processamento de documentos, incluindo OCR (Optical Character Recognition), extração de entidades e indexação em lote, com foco em aplicações práticas para gestão de documentos e busca de informação.
@@ -13,6 +12,16 @@ O projeto utiliza técnicas modernas de processamento de documentos, incluindo O
 - Extrair entidades estruturadas (CNPJs, datas, valores)
 - Desenvolver soluções escaláveis de ingestão de dados
 - Compreender melhores práticas de busca e recuperação
+
+## Primeiros passos no Cloudera Data Services
+
+### Login
+
+### Workbench utilizado
+
+### Começar os Labs
+
+
 
 ## Estrutura do Projeto
 
@@ -39,6 +48,8 @@ HOL_SOLR/
 ├── lab06/                     # Consultas investigativas
 │   ├── 06_consultas-investigativas.ipynb
 │   └── README.md
+├── lab07/                     # OCR de notas fiscais
+│   └── 07_ocr_notas_fiscais.ipynb
 ├── data/                      # Arquivos de exemplo
 │   ├── edital1.pdf
 │   ├── edital2.pdf
@@ -55,6 +66,7 @@ HOL_SOLR/
 5. **Lab 04**: Pipeline completo em lote
 6. **Lab 05**: Métricas e visualização do índice
 7. **Lab 06**: Consultas investigativas avançadas
+8. **Lab 07**: OCR de notas fiscais (fotos e NFe)
 
 ## Laboratórios
 
@@ -108,6 +120,15 @@ HOL_SOLR/
 - Busca fuzzy para OCR
 - Highlight de resultados
 - Consultas combinadas complexas
+
+### [Lab 07 - OCR de Notas Fiscais](lab07/07_ocr_notas_fiscais.ipynb)
+*Processamento de imagens e documentos fiscais para extração de dados*
+
+- OCR em fotos de notas fiscais
+- Extração de dados de NFe
+- Tratamento de imagens e pré-processamento
+- Enriquecimento de dados para busca
+- Integração com pipeline de ingestão
 
 ## Tecnologias Utilizadas
 
@@ -192,14 +213,13 @@ Este material foi projetado para ser utilizado em:
 
 Cada laboratório é independente mas constrói sobre o conhecimento dos anteriores, permitindo flexibilidade no ensino.
 
-## 🤝 Contribuição
+## Outros Notebooks
 
-Contribuições são bem-vindas! Por favor:
+Alguns laboratórios possuem variantes adicionais que podem ser úteis para estudos e comparações:
 
-1. Fork o projeto
-2. Crie uma branch para sua feature
-3. Faça commit das mudanças
-4. Abra um Pull Request
+- `lab03/old_03_rodando-ocr.ipynb` — versão antiga do laboratório de OCR
+- `lab04/bkp_funcionando_04_ingestao-loop.ipynb` — backup funcional do pipeline de ingestão
+- `lab06/06_consultas-investigativas-ajustado-v6.ipynb` — versão ajustada de consultas investigativas
 
 ## 📄 Licença
 
@@ -212,7 +232,3 @@ Para dúvidas e suporte:
 - Abra uma *Issue* no GitHub
 - Consulte os READMEs de cada laboratório
 - Verifique a documentação oficial
-
----
-
-**Desenvolvido com ❤️ para educação em tecnologia de busca**

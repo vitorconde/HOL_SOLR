@@ -1,37 +1,44 @@
 # Laboratório 00 - Teste de Conexão com Solr
 
 ## Objetivo
-Este laboratório tem como objetivo verificar a conectividade básica com o servidor Apache Solr e realizar consultas simples para validar que o serviço está funcionando corretamente.
+Este laboratório verifica a conectividade básica com o servidor Apache Solr e confirma se o core está acessível por meio das consultas REST.
 
-## Conteúdo
-- **Conexão com Solr**: Configuração de conexão usando variáveis de ambiente (SOLR_HOST, SOLR_PORT, SOLR_CORE)
-- **Consulta básica**: Execução de query `*:*` para retornar todos os documentos
-- **Validação de resposta**: Verificação do formato JSON retornado pelo Solr
+## O que este laboratório faz
+- Configura os parâmetros de conexão com Solr
+- Testa o endpoint de status
+- Executa consultas simples para validar a resposta JSON
+- Explica cada etapa do processo de diagnóstico
 
-## Aprendizados
-- Como configurar a conexão com um servidor Solr
-- Estrutura básica de uma resposta do Solr
-- Uso de parâmetros de query simples
+## Passo a passo
+1. Abra o notebook `lab00/00_teste-solr.ipynb`.
+2. Confirme as variáveis de ambiente usadas na conexão: `SOLR_HOST`, `SOLR_PORT` e `SOLR_CORE`.
+3. Carregue as bibliotecas `requests` e `os`.
+4. Envie uma requisição de teste ao Solr para verificar se o servidor responde corretamente.
+5. Execute a consulta `*:*` para listar todos os documentos do core.
+6. Analise a resposta JSON do Solr, incluindo campos como `response.numFound`, `docs` e `status`.
+7. Valide que a resposta contém os dados esperados e que não há erro de conexão.
 
-## Pré-requisitos
-- Servidor Solr rodando em container Docker
-- Biblioteca `requests` instalada
-- Variáveis de ambiente configuradas (ou valores padrão)
+## Por que cada etapa importa
+- A configuração correta evita erros de conexão simples.
+- O teste de `ping` ou status confirma que o serviço Solr está rodando.
+- A consulta `*:*` é o primeiro passo para verificar se o core responde e retorna dados.
+- A inspeção do JSON ajuda a entender o formato dos resultados do Solr.
 
-## 📚 Bibliotecas Utilizadas
+## Bibliotecas utilizadas
+- **requests** para comunicação HTTP com a API REST do Solr
+- **os** para ler variáveis de ambiente
 
-### **requests** (v2.31.0+)
-- **Uso**: Comunicação HTTP com a API REST do Apache Solr
-- **Aplicação no laboratório**: Execução de consultas básicas para testar conectividade
-- **Funções principais**: `requests.get()` para consultas ao Solr
-
-### **os** (builtin)
-- **Uso**: Acesso a variáveis de ambiente
-- **Aplicação no laboratório**: Configuração dos parâmetros de conexão (host, port, core)
-- **Funções principais**: `os.getenv()` para obter variáveis de ambiente
-
-## Resultado Esperado
+## Resultado esperado
 Ao final deste laboratório, você deverá ser capaz de:
-- Conectar-se ao servidor Solr
-- Executar consultas básicas
-- Interpretar a estrutura de resposta do Solr
+- Verificar se o Solr está ativo e acessível
+- Executar consultas simples no core
+- Interpretar os elementos principais do JSON de resposta
+- Diagnosticar problemas básicos de conexão
+
+## Perguntas respondidas
+1. **O que este laboratório testa?**
+   - Ele testa se o servidor Apache Solr está acessível e se o core configurado responde a consultas.
+2. **Qual consulta é usada para validar o core?**
+   - Uma consulta genérica `*:*` é usada para retornar todos os documentos e confirmar a resposta do Solr.
+3. **Como confirmamos que a conexão está correta?**
+   - Confirmamos analisando a resposta JSON e verificando campos como `status` e `response.numFound`.

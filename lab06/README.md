@@ -1,67 +1,54 @@
 # Laboratório 06 - Consultas Investigativas no Solr
 
 ## Objetivo
-Este laboratório demonstra técnicas avançadas de busca e filtragem no Apache Solr, incluindo operadores booleanos, busca fuzzy, wildcards, highlight e consultas combinadas para investigações documentais.
+Este laboratório ensina técnicas avançadas de busca no Solr para investigar documentos, usando filtros, wildcards, fuzzy search e highlight.
 
-## Conteúdo
-- **Busca textual livre**: Consultas simples por termos no conteúdo
-- **Busca por frase exata**: Localização de expressões completas
-- **Operadores booleanos**: Combinação de critérios com AND, OR
-- **Busca por campo específico**: Filtros em campos determinados
-- **Wildcards**: Busca por prefixos e padrões
-- **Busca fuzzy**: Correspondência aproximada para OCR imperfeito
-- **Highlight**: Destaque dos termos encontrados nos resultados
-- **Filtros combinados**: Consultas complexas com múltiplos critérios
-- **Ordenação por score**: Relevância dos resultados
-- **Facet**: Análise de distribuição por categorias
+## O que este laboratório faz
+- Executa consultas simples e avançadas no Solr
+- Usa operadores booleanos para combinar critérios
+- Emprega wildcards e busca fuzzy para resultados aproximados
+- Configura highlight para mostrar termos encontrados
+- Analisa scores e facet counts
 
-## Aprendizados
-- Sintaxe avançada de consultas Solr
-- Uso de operadores booleanos e wildcards
-- Técnicas de busca fuzzy para OCR
-- Configuração de highlight
-- Combinação de filtros e consultas
-- Análise de relevância e score
-- Criação de interfaces de busca parametrizadas
+## Passo a passo
+1. Abra `lab06/06_consultas-investigativas.ipynb`.
+2. Verifique as variáveis de conexão com o Solr.
+3. Execute consultas básicas por termo livre para entender a busca padrão.
+4. Teste buscas por frase exata e observe como o Solr trata aspas.
+5. Monte expressões booleanas com `AND` e `OR` para combinar filtros.
+6. Use wildcards (`*`) para buscas por prefixos e padrões.
+7. Teste a busca fuzzy para encontrar correspondências com erros de OCR.
+8. Ative o destaque (`highlight`) para ver os termos encontrados nos resultados.
+9. Analise o score e a ordenação de resultados para entender relevância.
+10. Opcional: explore facets para agrupar resultados por categoria.
 
-## Pré-requisitos
-- Laboratórios 00, 01, 02, 03 e 04 concluídos
-- Documentos indexados no Solr com entidades extraídas
-- Conhecimento básico de sintaxe de busca
+## Por que cada etapa importa
+- Buscas simples validam o endpoint e o esquema de campos.
+- Frases exatas garantem precisão em termos compostos.
+- Operadores booleanos permitem consultas investigativas mais sofisticadas.
+- Wildcards e fuzzy search são úteis quando o texto pode ter variações ou erros.
+- Highlight facilita a interpretação dos resultados.
+- Facets ajudam a entender distribuição de dados no índice.
 
-## 📚 Bibliotecas Utilizadas
+## Bibliotecas utilizadas
+- **requests** para enviar consultas ao Solr
+- **pandas** para organizar resultados de análise
+- **json** para manipular as respostas do Solr
+- **urllib.parse** para codificar parâmetros de URL
+- **os** para ler variáveis de ambiente
 
-### **requests** (v2.31.0+)
-- **Uso**: Comunicação HTTP com a API REST do Apache Solr
-- **Aplicação no laboratório**: Execução de consultas investigativas e filtros
-- **Funções principais**: `requests.get()` para buscas com diversos parâmetros
-
-### **pandas** (v2.0.0+)
-- **Uso**: Manipulação e análise de dados
-- **Aplicação no laboratório**: Organização dos resultados em DataFrames para análise
-- **Funções principais**: Criação de DataFrames a partir das respostas JSON
-
-### **json** (builtin)
-- **Uso**: Serialização/desserialização de dados
-- **Aplicação no laboratório**: Processamento das respostas JSON do Solr
-- **Funções principais**: Manipulação de estruturas JSON das consultas
-
-### **urllib.parse** (builtin)
-- **Uso**: Codificação de URLs e parâmetros
-- **Aplicação no laboratório**: Preparação de parâmetros para consultas complexas
-- **Funções principais**: `quote_plus()`, `urlencode()` para formatação de URLs
-
-### **os** (builtin)
-- **Uso**: Acesso a variáveis de ambiente
-- **Aplicação no laboratório**: Configuração dos parâmetros de conexão com Solr
-- **Funções principais**: `os.getenv()` para obter configurações
-
-## Resultado Esperado
+## Resultado esperado
 Ao final deste laboratório, você deverá ser capaz de:
-- Executar consultas complexas no Solr
-- Utilizar operadores booleanos e wildcards
-- Implementar busca fuzzy para OCR imperfeito
-- Configurar highlight nos resultados
-- Combinar múltiplos filtros e critérios
-- Analisar a relevância dos resultados
-- Criar interfaces de busca parametrizadas
+- Criar consultas avançadas no Solr
+- Usar operadores booleanos e wildcards
+- Aplicar busca fuzzy para textos imprecisos
+- Habilitar highlight para resultados
+- Interpretar scores e facetas na busca
+
+## Perguntas respondidas
+1. **O que é busca fuzzy?**
+   - É uma técnica que encontra termos semelhantes a partir de pequenas variações ou erros, ideal para textos OCR.
+2. **Para que serve highlight no Solr?**
+   - Ele destaca os trechos do documento onde os termos da consulta foram encontrados.
+3. **Como combinamos múltiplos critérios de busca?**
+   - Usando operadores booleanos como `AND` e `OR` nas consultas.

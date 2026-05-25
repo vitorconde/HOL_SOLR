@@ -1,76 +1,53 @@
 # Laboratório 04 - Processamento em Lote e Loop de Ingestão
 
 ## Objetivo
-Este laboratório implementa um pipeline completo para processamento automatizado de múltiplos PDFs em lote, demonstrando um fluxo de ingestão escalável para produção.
+Este laboratório constrói um pipeline automatizado de ingestão para processar múltiplos PDFs e enviar documentos em lote ao Solr.
 
-## Conteúdo
-- **Organização do código**: Estrutura modular com funções reutilizáveis
-- **Processamento em lote**: Loop automático sobre todos os PDFs de um diretório
-- **Pipeline integrado**: Combinação de extração direta + OCR + extração de entidades
-- **Indexação em massa**: Envio de múltiplos documentos em uma única requisição
-- **Gestão de erros**: Tratamento de falhas individuais sem interromper o processo
-- **Limpeza de dados**: Remoção de documentos duplicados ou indesejados
+## O que este laboratório faz
+- Percorre arquivos PDF em um diretório
+- Executa extração direta e usa OCR como fallback
+- Extrai entidades importantes de cada documento
+- Envia vários documentos juntos para indexação
+- Registra e trata erros de forma resiliente
 
-## Aprendizados
-- Design de pipelines de processamento escaláveis
-- Boas práticas de organização de código
-- Processamento em lote com gestão de erros
-- Otimização de requisições ao Solr
-- Manutenção e limpeza de índices
+## Passo a passo
+1. Abra `lab04/04_ingestao-loop.ipynb`.
+2. Liste os arquivos PDF na pasta `data/` usando `Path().glob()`.
+3. Para cada arquivo, tente extrair texto diretamente com `pdfminer.six`.
+4. Se a extração direta falhar, converta as páginas para imagens e aplique OCR.
+5. Extraia entidades estruturadas (CNPJ, datas, valores) do texto resultante.
+6. Agrupe os dados em um payload JSON para cada documento.
+7. Envie os documentos ao Solr em uma única requisição de indexação em massa.
+8. Capture erros individuais e continue o processamento dos demais arquivos.
+9. Verifique os documentos indexados após a execução do pipeline.
 
-## Pré-requisitos
-- Laboratórios 00, 01, 02 e 03 concluídos
-- Múltiplos arquivos PDF na pasta `data/`
-- Todas as dependências dos laboratórios anteriores
+## Por que cada etapa importa
+- Processar em lote aumenta a eficiência quando há muitos arquivos.
+- O fallback direto/OCR maximiza a taxa de extração correta.
+- Extrações de entidade tornam o índice mais útil para buscas avançadas.
+- Indexação em massa reduz overhead de chamadas ao Solr.
+- Tratamento de erros mantém o pipeline estável e auditável.
 
-## 📚 Bibliotecas Utilizadas
+## Bibliotecas utilizadas
+- **requests** para indexar documentos em lote
+- **pdfminer.six** para extração direta de texto
+- **pdf2image** e **pytesseract** para OCR no fallback
+- **pathlib** para navegar pelos arquivos
+- **re** para extrair entidades do texto
+- **os**, **json** para configuração e serialização
 
-### **requests** (v2.31.0+)
-- **Uso**: Comunicação HTTP com a API REST do Apache Solr
-- **Aplicação no laboratório**: Indexação em lote de documentos processados e consultas de verificação
-- **Funções principais**: `requests.post()` para indexação em massa, `requests.get()` para consultas
-
-### **pytesseract** (v0.3.10+)
-- **Uso**: OCR (Optical Character Recognition) para extração de texto de imagens
-- **Aplicação no laboratório**: Processamento de PDFs baseados em imagens no pipeline automatizado
-- **Funções principais**: `pytesseract.image_to_string()` para converter imagens em texto
-
-### **pdf2image** (v1.16.3+)
-- **Uso**: Conversão de páginas PDF para imagens
-- **Aplicação no laboratório**: Preparação de PDFs para OCR no pipeline de processamento
-- **Funções principais**: `convert_from_path()` para transformar PDF em imagens
-
-### **pdfminer.six** (v20231018+)
-- **Uso**: Extração direta de texto de PDFs
-- **Aplicação no laboratório**: Primeira tentativa de extração no pipeline automatizado
-- **Funções principais**: `extract_text()` para extração nativa de texto
-
-### **pathlib** (builtin)
-- **Uso**: Manipulação de caminhos de arquivos
-- **Aplicação no laboratório**: Navegação pela estrutura de diretórios e processamento em lote
-- **Funções principais**: `Path().glob()` para encontrar arquivos, `Path().name/.stem` para nomes
-
-### **re** (builtin)
-- **Uso**: Expressões regulares para busca de padrões
-- **Aplicação no laboratório**: Extração de entidades estruturadas dos textos processados
-- **Funções principais**: `re.findall()` para identificar CNPJs, datas, valores
-
-### **os, json** (builtin)
-- **Uso**: Configuração e serialização
-- **Aplicação no laboratório**: Configuração de conexão e preparação de documentos JSON
-- **Funções principais**: `os.getenv()` para configuração, `json` para formatação
-
-## Resultado Esperado
+## Resultado esperado
 Ao final deste laboratório, você deverá ser capaz de:
-- Implementar um pipeline completo de processamento
-- Processar múltiplos documentos automaticamente
-- Gerenciar erros e exceções no processamento
-- Otimizar a indexação em lote
-- Manter a qualidade e consistência dos dados
+- Construir um pipeline de ingestão em lote
+- Processar vários PDFs automaticamente
+- Usar OCR apenas quando necessário
+- Enviar múltiplos documentos ao Solr de forma eficiente
+- Garantir resiliência em caso de erros pontuais
 
-## Próximos Passos
-Este laboratório conclui o ciclo básico de ingestão. Para aplicações em produção, considere:
-- Agendamento automático do processamento
-- Monitoramento e logging
-- Validação de qualidade dos dados
-- Integração com outras fontes de dados
+## Perguntas respondidas
+1. **Por que fazemos processamento em lote?**
+   - Para aumentar a eficiência e reduzir chamadas repetidas ao Solr quando existem muitos arquivos.
+2. **O que acontece se um arquivo falhar no processamento?**
+   - O pipeline registra o erro e continua processando os demais arquivos.
+3. **Qual é o objetivo do fallback direto/OCR?**
+   - Tentar a extração mais eficiente primeiro e usar OCR apenas quando necessário.
