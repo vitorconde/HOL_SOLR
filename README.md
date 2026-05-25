@@ -13,15 +13,14 @@ O projeto utiliza técnicas modernas de processamento de documentos, incluindo O
 - Desenvolver soluções escaláveis de ingestão de dados
 - Compreender melhores práticas de busca e recuperação
 
-## Primeiros passos no Cloudera Data Services
+## Primeiros passos no Cloudera Data Services - CAI
 
 ### Login
+![Login](imagens/login01.png)
 
 ### Workbench utilizado
 
 ### Começar os Labs
-
-
 
 ## Estrutura do Projeto
 
