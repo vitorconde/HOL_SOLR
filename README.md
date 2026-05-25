@@ -16,7 +16,7 @@ O projeto utiliza técnicas modernas de processamento de documentos, incluindo O
 ## Primeiros passos no Cloudera Data Services - CAI
 
 ### Login
-![Login](imagens/login01.png)
+!(img/login01.png)
 
 ### Workbench utilizado
 
